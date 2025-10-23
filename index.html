@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Mahmoud Awaad | Senior Accountant & Power BI Data Analyst</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Animate On Scroll -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<script src="https://kit.fontawesome.com/a2d0d6a9b5.js" crossorigin="anonymous"></script>
+
+<style>
+  /* ===== Base Styles ===== */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { background-color:#2E1C14; color:#F5E1C0; scroll-behavior:smooth; line-height:1.6; }
+  a { text-decoration:none; color:#E6C07B; transition:0.3s; }
+  a:hover { color:#FFD700; }
+
+  /* ===== Navbar ===== */
+  nav { position:fixed; width:100%; top:0; left:0; background:rgba(46,28,20,0.95); display:flex; justify-content:space-between; align-items:center; padding:0.8rem 2rem; z-index:1000; backdrop-filter: blur(6px); }
+  .logo { font-size:1.6rem; font-weight:700; color:#E6C07B; }
+  nav ul { list-style:none; display:flex; gap:1.2rem; }
+  nav ul li a { color:#F5E1C0; font-weight:500; font-size:0.95rem; }
+  nav ul li a:hover { color:#FFD700; }
+
+  /* ===== Header ===== */
+  header { height:85vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(180deg,#3E2723 0%,#2E1C14 100%); padding:0 1rem; }
+  header h1 { font-size:2.6rem; color:#E6C07B; margin-bottom:0.3rem; letter-spacing:0.5px; }
+  header h2 { font-size:1.1rem; color:#F5E1C0; margin-bottom:0.8rem; font-weight:400; }
+  header p { font-size:0.95rem; color:#EEDCC5; max-width:650px; }
+
+  /* ===== Section Base ===== */
+  section { padding:3.5rem 1.5rem; max-width:1000px; margin:auto; }
+  section h2 { color:#E6C07B; font-size:1.8rem; margin-bottom:1.5rem; border-bottom:2px solid #E6C07B; display:inline-block; padding-bottom:0.3rem; }
+
+  /* ===== About ===== */
+  #about p { color:#EEDCC5; font-size:0.95rem; }
+
+  /* ===== Skills ===== */
+  .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1.5rem; text-align:center; margin-top:1.5rem; }
+  .skill { background:#3E2723; padding:1rem; border-radius:10px; transition:transform 0.3s; }
+  .skill:hover { transform:translateY(-8px); }
+  .skill i { font-size:1.7rem; color:#E6C07B; margin-bottom:0.4rem; }
+
+  /* ===== Cards (Experience, Certifications, Projects) ===== */
+  .card { background:#3E2723; padding:1.2rem; border-radius:10px; margin-bottom:1.2rem; transition:transform 0.3s; }
+  .card:hover { transform:translateY(-5px); }
+  .card h3 { color:#E6C07B; margin-bottom:0.4rem; font-size:1.1rem; }
+  .card p, .card li { font-size:0.9rem; color:#EEDCC5; }
+
+  .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+
+  /* ===== Buttons with Shine Effect ===== */
+  .btn {
+    display:inline-block;
+    position:relative;
+    overflow:hidden;
+    background:#E6C07B;
+    color:#3E2723;
+    padding:0.7rem 1.4rem;
+    border-radius:5px;
+    font-weight:600;
+    transition:0.3s;
+  }
+  .btn::before {
+    content:"";
+    position:absolute;
+    top:0; left:-100%;
+    width:100%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transition:0.6s;
+  }
+  .btn:hover::before { left:100%; }
+  .btn:hover { background:#FFD700; }
+
+  /* ===== Contact ===== */
+  form { display:flex; flex-direction:column; gap:0.8rem; background:#3E2723; padding:1.5rem; border-radius:10px; }
+  input, textarea {
+    padding:0.7rem;
+    border:none;
+    border-radius:5px;
+    background:#4E342E;
+    color:#fff;
+    font-size:0.9rem;
+    resize:none;
+  }
+  button {
+    background:#E6C07B;
+    color:#3E2723;
+    border:none;
+    padding:0.8rem;
+    border-radius:5px;
+    font-weight:700;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+  }
+  button::before {
+    content:"";
+    position:absolute;
+    top:0; left:-100%;
+    width:100%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    transition:0.6s;
+  }
+  button:hover::before { left:100%; }
+  button:hover { background:#FFD700; }
+
+  .social { display:flex; gap:0.8rem; justify-content:center; margin-top:1.5rem; flex-wrap:wrap; }
+  .social a { background:#E6C07B; color:#3E2723; padding:0.6rem 1rem; border-radius:5px; font-weight:600; font-size:0.9rem; transition:0.3s; }
+  .social a:hover { background:#FFD700; }
+
+  /* ===== Footer ===== */
+  footer { text-align:center; padding:1.5rem; color:#C0A57A; background:#3E2723; font-size:0.85rem; }
+
+  /* ===== Responsive ===== */
+  @media (max-width:768px) {
+    nav { flex-direction:column; gap:0.5rem; padding:0.6rem; }
+    header h1 { font-size:2rem; }
+    header h2 { font-size:1rem; }
+    section { padding:2.5rem 1rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">Ahmed Awaad</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Header -->
+<header id="home" data-aos="fade-up">
+  <h1>Ahmed Mahmoud Awaad</h1>
+  <h2>Senior Accountant & Power BI Data Analyst</h2>
+  <p>Transforming financial data into actionable insights with Power BI, Excel, and accounting expertise — empowering data-driven decision-making.</p>
+</header>
+
+<!-- About -->
+<section id="about" data-aos="fade-up">
+  <h2>About Me</h2>
+  <p>I am a Senior Accountant with over 5 years of experience in financial accounting, analysis, and management reporting. My passion lies in merging accounting expertise with data analytics tools like Power BI and Excel to uncover insights that drive smarter business outcomes.</p>
+</section>
+
+<!-- Skills -->
+<section id="skills" data-aos="fade-up">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><i class="fa-solid fa-chart-column"></i><p>Power BI</p></div>
+    <div class="skill"><i class="fa-solid fa-table"></i><p>Excel Advanced</p></div>
+    <div class="skill"><i class="fa-solid fa-calculator"></i><p>Financial Analysis</p></div>
+    <div class="skill"><i class="fa-solid fa-database"></i><p>Data Modeling</p></div>
+    <div class="skill"><i class="fa-solid fa-code"></i><p>DAX & Power Query</p></div>
+    <div class="skill"><i class="fa-solid fa-file-invoice"></i><p>Accounting & Reporting</p></div>
+    <div class="skill"><i class="fa-solid fa-server"></i><p>ERP Systems</p></div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" data-aos="fade-up">
+  <h2>Experience</h2>
+  <div class="card">
+    <h3>Senior Accountant</h3>
+    <p><strong>Darah Company, Saudi Arabia (2025 - Present)</strong></p>
+    <ul>
+      <li>Prepared financial reports and handled tax and reconciliation processes.</li>
+      <li>Created Power BI dashboards for management performance monitoring.</li>
+      <li>Ensured compliance with accounting standards and company policy.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Accountant</h3>
+    <p><strong>Previous Companies, Egypt (2015 - 2025)</strong></p>
+    <ul>
+      <li>Maintained ledgers, generated financial statements, and managed audits.</li>
+      <li>Developed automated Excel-based reporting systems.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certifications" data-aos="fade-up">
+  <h2>Certifications</h2>
+  <div class="card">
+    <h3>Power BI & Excel Data Analysis</h3>
+    <p>Certified in advanced Power BI, Power Query, and Excel for financial analysis and insights.</p>
+  </div>
+  <div class="card">
+    <h3>Qualified Accountant Diploma</h3>
+    <p>Professional qualification focusing on financial reporting and analysis standards.</p>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" data-aos="fade-up">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">
+      <h3>📊 Sales Dashboard</h3>
+      <p>Developed Power BI dashboards tracking KPIs, top customers, and sales performance trends.</p>
+    </div>
+    <div class="card">
+      <h3>💼 Reporting Automation</h3>
+      <p>Automated monthly reports integrating financial and operational data using Power Query.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Cost Analysis Model</h3>
+      <p>Created branch-level profitability dashboards for decision-making efficiency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Resume -->
+<section id="resume" data-aos="fade-up">
+  <h2>Resume</h2>
+  <p>Download my resume to learn more about my background and expertise.</p>
+  <a href="Ahmed_Awaad_CV.pdf" download class="btn">📥 Download Resume</a>
+</section>
+
+<!-- Contact -->
+<section id="contact" data-aos="fade-up">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <div class="social">
+    <a href="https://www.linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/yourprofile" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+    <a href="mailto:your.email@example.com"><i class="fas fa-envelope"></i> Email</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  © 2025 Ahmed Mahmoud Awaad | All Rights Reserved
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ duration:1000, once:true });</script>
+
+</body>
+</html>
